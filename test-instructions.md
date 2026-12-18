@@ -7,9 +7,9 @@ You are developing the backend of an investment platform. An investment analyst 
 
 Your application must implement the following endpoints:
 Method	Endpoint	Function
-POST	/companies	Create company
-GET	/companies	Retrieve all companies
-GET	/companies/{id}	Retrieve one company
+POST	/companies	Create company 
+GET	/companies	Retrieve all companies DONE
+GET	/companies/{id}	Retrieve one company DONE
 PATCH	/companies/{id}	Update company
 DELETE	/companies/{id}	Delete company
 Company data model
@@ -35,7 +35,7 @@ Additional challenge
 
 Implement an endpoint:
 
-GET /companies/{id}/financial-summary
+GET /companies/{id}/financial-summary DONE
 
 It should return:
 - EBITDA margin.

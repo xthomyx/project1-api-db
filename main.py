@@ -45,9 +45,25 @@ def get_companies(
 @app.get("/companies/{company_id}")
 def get_companies(
     company_id : int,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db), # provide the connection "go ahed, you can talk to Postgres"
 ):
-    company = db.get(Company, company_id)
+    company = db.get(Company, company_id) 
+    #Company is a class from DB_model.py ==> which target
+    #company_id is the lookup key
+    #Session.get(Model, primary_key_value) is SQLAlchemy's purpose-built method for "fetch one row by its primary key"
     if company is None:
         return HTTPException(status_code=404, detail="No company found")
     return company
+
+@app.get("/companies/{company_id}/financial-summary")
+def get_companies(
+    company_id : int,
+    db: Session = Depends(get_db), # provide the connection "go ahed, you can talk to Postgres"
+):
+    company = db.get(Company, company_id) 
+    #Company is a class from DB_model.py ==> which target
+    #company_id is the lookup key
+    #Session.get(Model, primary_key_value) is SQLAlchemy's purpose-built method for "fetch one row by its primary key"
+    if company is None:
+        return HTTPException(status_code=404, detail="No company found")
+    return company.get_financial_summary()

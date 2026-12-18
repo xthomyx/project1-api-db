@@ -20,3 +20,7 @@ class CompanyCreate(BaseModel):
     )
 
     ebitda: Optional[float] = None
+
+    employees: Optional[int] = None
+
+    website : Optional[str] = None

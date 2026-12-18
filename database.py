@@ -1,3 +1,6 @@
+#The goal of this file is to know WHERE the database is, and how to get a session
+
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import (
     DeclarativeBase,
@@ -12,7 +15,8 @@ DATABASE_URL = (
 )
 #I first needed to create a database through the terminal via PostgreSQL
 # createdb -U thomas project1-api-db
-#You can see the existing databases using : psql -U thomas -l
+#You can see the existing databases using : psql -U thomas -l : this connects to PstgreSQL
+#To see the table from the database : psql -U thomas -d project1-api-db -c "\dt" : this list the tables
 
 engine = create_engine(DATABASE_URL)
 
