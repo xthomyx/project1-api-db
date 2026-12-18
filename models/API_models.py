@@ -24,3 +24,23 @@ class CompanyCreate(BaseModel):
     employees: Optional[int] = None
 
     website : Optional[str] = None
+
+
+class CompanyUpdate(BaseModel):
+
+    name: Optional[str] = None
+
+    country: Optional[str] = None
+
+    sector: Optional[str] = None
+
+    revenue: Optional[float] = Field(
+        default=None,
+        ge=0
+    )
+
+    ebitda: Optional[float] = None
+
+    employees: Optional[int] = None
+
+    website : Optional[str] = None
