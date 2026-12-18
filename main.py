@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, HTTPException
 from models.API_models import CompanyCreate
 from models.DB_models import Company
 from database import engine, Base, get_db, Session
@@ -40,5 +40,14 @@ def create_company(
 def get_companies(
     db: Session = Depends(get_db)
 ):
-
     return db.query(Company).all()
+
+@app.get("/companies/{company_id}")
+def get_companies(
+    company_id : int,
+    db: Session = Depends(get_db),
+):
+    company = db.get(Company, company_id)
+    if company is None:
+        return HTTPException(status_code=404, detail="No company found")
+    return company

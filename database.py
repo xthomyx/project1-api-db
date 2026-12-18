@@ -5,6 +5,7 @@ from sqlalchemy.orm import (
 )
 from sqlalchemy.orm import Session
 
+#Surement ici que tu mettrais un lien pour une database AWS
 DATABASE_URL = (
     "postgresql+psycopg://thomas"
     "@localhost:5432/project1-api-db"
