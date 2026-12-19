@@ -52,16 +52,22 @@ class Company(Base):
     )
 
     def get_financial_summary(self):
-        toReturn = self.__dict__
-        if (self.revenue is not None and self.revenue != 0) or (self.ebitda is not None and self.ebitda != 0):
-            toReturn["ebitda_margin"] = self.ebitda / self.revenue
+        summary = {
+            "company_id" : self.id,
+            "company_name" : self.name,
+            "ebitda_margin" : None,
+            "revenue_per_employee" : None,
+            "warnings" : []
+        }
+        if self.revenue is not None and self.revenue != 0 and self.ebitda is not None :
+            summary["ebitda_margin"] = self.ebitda / self.revenue
         else:
-            toReturn["ebitda_margin"] = "Unable to compute"
-        if self.employees is not None and self.employees != 0 :
-            toReturn["revenue_per_employee"] = self.revenue / self.employees
+            summary["warnings"].append("Unable to compute EBITDA margin")
+        if self.employees is not None and self.employees != 0 and self.revenue is not None :
+            summary["revenue_per_employee"] = self.revenue / self.employees
         else:
-            toReturn["revenue_per_margin"] = "Unable to compute"
-        return toReturn
+            summary["warnings"].append("Unable to compute revenue per employee")
+        return summary
 
 
 # We could create an object, ready to be stored as a DB but not stored yet :
